@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technics Corp — Managed IT Services Sydney</title>
+<meta name="description" content="Technics Corp provides managed IT services, cloud solutions, and cybersecurity for Australian businesses. Based in Sydney CBD, serving businesses and individuals across Australia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#19B1DF;
+  --primary-dark:#0D88B0;
+  --secondary:#0D3451;
+  --accent:#AEC90B;
+  --accent2:#EA5B2E;
+  --text:#666666;
+  --text-dark:#333;
+  --text-light:#999;
+  --white:#fff;
+  --bg-light:#f5f8fa;
+  --border:#e8ecf0;
+  --shadow:0 4px 20px rgba(0,0,0,0.06);
+  --shadow-lg:0 12px 40px rgba(0,0,0,0.1);
+  --radius:8px;
+  --radius-lg:12px;
+  --font-primary:'Fira Sans Condensed',sans-serif;
+  --font-secondary:'Roboto',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-primary);color:var(--text);background:var(--white);overflow-x:hidden;line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+
+/* SVG ICON */
+svg.icon{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:middle}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;padding:0;background:var(--white);border-bottom:1px solid var(--border);transition:all .3s}
+.nav-inner{max-width:1170px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;height:80px}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo-main{font-size:22px;font-weight:800;color:var(--secondary);letter-spacing:0.3px}
+.logo-main span{color:var(--primary)}
+.logo-sub{font-size:11px;color:var(--text-light);font-weight:400;letter-spacing:0.5px;margin-top:-2px}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+.nav-links a{padding:8px 16px;border-radius:var(--radius);font-size:15px;font-weight:500;color:var(--text);transition:all .3s;font-family:var(--font-primary);letter-spacing:0.5px}
+.nav-links a:hover{color:var(--primary)}
+.nav-cta{background:var(--primary)!important;color:var(--white)!important;padding:12px 28px!important;border-radius:50px!important;font-weight:600!important;font-size:15px!important}
+.nav-cta:hover{background:var(--primary-dark)!important;transform:translateY(-1px);box-shadow:0 6px 20px rgba(25,177,223,0.3)!important}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 24px 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,rgba(13,52,81,0.92) 0%,rgba(13,52,81,0.7) 50%,rgba(25,177,223,0.3) 100%);z-index:1}
+.hero-inner{max-width:1170px;margin:0 auto;display:flex;align-items:center;gap:60px;width:100%;position:relative;z-index:2}
+.hero-content{flex:1;max-width:580px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(25,177,223,0.15);color:var(--accent);font-size:14px;font-weight:600;padding:8px 20px;border-radius:50px;margin-bottom:28px;letter-spacing:1px;backdrop-filter:blur(8px);border:1px solid rgba(174,201,11,0.2)}
+.hero h1{font-size:clamp(36px,5vw,50px);font-weight:800;color:var(--white);line-height:1.12;margin-bottom:16px;letter-spacing:-0.5px}
+.hero h1 span{color:var(--primary)}
+.hero p{font-size:18px;line-height:1.7;color:rgba(255,255,255,0.8);margin-bottom:36px;max-width:500px;font-weight:400;letter-spacing:0.5px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 36px;border-radius:50px;font-weight:600;font-size:16px;cursor:pointer;transition:all .3s;border:none;font-family:var(--font-primary);letter-spacing:0.5px}
+.btn-primary{background:var(--primary);color:var(--white)}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(25,177,223,0.35)}
+.btn-outline{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,0.4)}
+.btn-outline:hover{background:var(--white);color:var(--secondary);border-color:var(--white);transform:translateY(-2px)}
+.btn-accent{background:var(--accent);color:var(--white)}
+.btn-accent:hover{background:#9BB80A;transform:translateY(-2px)}
+.hero-visual{flex:1;display:flex;justify-content:center}
+.hero-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;width:520px}
+.hero-card{background:rgba(255,255,255,0.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.12);border-radius:var(--radius-lg);padding:24px 18px;text-align:center;transition:all .4s}
+.hero-card:hover{transform:translateY(-8px);background:rgba(255,255,255,0.14);border-color:rgba(25,177,223,0.3);box-shadow:0 16px 48px rgba(0,0,0,0.2)}
+.hero-card .icon-wrap{width:44px;height:44px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;color:var(--primary)}
+.hero-card .icon-wrap svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero-card h4{font-size:14px;font-weight:600;color:var(--white);letter-spacing:0.5px}
+.hero-card p{font-size:11px;color:rgba(255,255,255,0.5);margin-top:3px;letter-spacing:0.3px}
+
+/* SECTION */
+.section{padding:80px 24px}
+.section-inner{max-width:1170px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:50px}
+.section-header .label{display:inline-block;font-size:15px;font-weight:500;color:var(--primary);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+.section-header h2{font-size:clamp(28px,3.5vw,36px);font-weight:700;color:var(--secondary);margin-bottom:12px;letter-spacing:0.3px}
+.section-header p{font-size:16px;color:var(--text);max-width:560px;margin:0 auto;line-height:1.7;letter-spacing:0.5px}
+
+/* STEPS */
+.steps{background:var(--white);position:relative;overflow:hidden}
+.steps::before{content:'';position:absolute;top:-200px;left:-200px;width:500px;height:500px;background:radial-gradient(circle,rgba(25,177,223,0.04) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+.steps::after{content:'';position:absolute;bottom:-200px;right:-200px;width:400px;height:400px;background:radial-gradient(circle,rgba(25,177,223,0.03) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative;z-index:2}
+.step-card{text-align:center;padding:40px 28px;border-radius:var(--radius-lg);background:var(--white);border:1px solid var(--border);transition:all .4s;position:relative}
+.step-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(25,177,223,0.1);border-color:rgba(25,177,223,0.2)}
+.step-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:var(--radius-lg) var(--radius-lg) 0 0;opacity:0;transition:opacity .4s}
+.step-card:hover::before{opacity:1}
+.step-num{width:56px;height:56px;background:linear-gradient(135deg,var(--primary),var(--accent));color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;margin:0 auto 20px;box-shadow:0 6px 20px rgba(25,177,223,0.2)}
+.step-card h4{font-size:20px;font-weight:700;color:var(--secondary);margin-bottom:10px;letter-spacing:0.3px}
+.step-card p{font-size:14px;color:var(--text);line-height:1.7;letter-spacing:0.3px}
+.step-arrow{display:none}
+@media(min-width:901px){
+  .steps-grid{position:relative}
+  .steps-grid::before{content:'';position:absolute;top:70px;left:calc(16.66% + 12px);right:calc(16.66% + 12px);height:2px;background:repeating-linear-gradient(90deg,var(--primary) 0,var(--primary) 8px,transparent 8px,transparent 16px);opacity:0.3;z-index:0}
+}
+
+/* SERVICES */
+.services{background:var(--bg-light);position:relative;overflow:hidden}
+.services::before{content:'';position:absolute;bottom:0;right:0;width:600px;height:600px;background:radial-gradient(circle,rgba(25,177,223,0.05) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative;z-index:2}
+.service-card{background:var(--white);border-radius:var(--radius-lg);padding:32px 24px;border:1px solid var(--border);transition:all .4s;position:relative;overflow:hidden}
+.service-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.service-card:hover::after{transform:scaleX(1)}
+.service-card:hover{transform:translateY(-6px);border-color:rgba(25,177,223,0.15);box-shadow:0 16px 48px rgba(25,177,223,0.08)}
+.service-card .s-icon{width:56px;height:56px;background:linear-gradient(135deg,rgba(25,177,223,0.06),rgba(25,177,223,0.12));border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;transition:all .4s;color:var(--primary)}
+.service-card .s-icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.service-card:hover .s-icon{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:var(--white);transform:scale(1.05) rotate(-3deg);box-shadow:0 8px 24px rgba(25,177,223,0.2)}
+.service-card h3{font-size:18px;font-weight:700;color:var(--secondary);margin-bottom:10px;letter-spacing:0.3px}
+.service-card p{font-size:14px;color:var(--text);line-height:1.7;letter-spacing:0.3px}
+
+/* WHY */
+.why{color:var(--white);position:relative;overflow:hidden;padding:100px 24px}
+.why-bg{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0}
+.why-bg img{width:100%;height:100%;object-fit:cover}
+.why-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,rgba(13,52,81,0.92) 0%,rgba(13,52,81,0.85) 50%,rgba(13,52,81,0.95) 100%);z-index:1}
+.why .section-inner{position:relative;z-index:2}
+.why .section-header h2{color:var(--white)}
+.why .section-header p{color:rgba(255,255,255,0.6)}
+.why .section-header .label{color:var(--accent)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.why-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:var(--radius-lg);padding:32px 24px;text-align:center;transition:all .4s;position:relative;overflow:hidden}
+.why-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,rgba(25,177,223,0.05),rgba(174,201,11,0.02));opacity:0;transition:opacity .4s;pointer-events:none}
+.why-card:hover::before{opacity:1}
+.why-card:hover{transform:translateY(-6px);border-color:rgba(25,177,223,0.2);box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.why-card .icon-wrap{width:56px;height:56px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;background:rgba(25,177,223,0.1);border-radius:14px;transition:all .4s;position:relative;z-index:1}
+.why-card:hover .icon-wrap{background:rgba(25,177,223,0.2);transform:scale(1.1) rotate(-3deg)}
+.why-card .icon-wrap svg{width:28px;height:28px;fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.why-card h4{font-size:17px;font-weight:600;color:var(--white);margin-bottom:8px;letter-spacing:0.3px;position:relative;z-index:1}
+.why-card p{font-size:13px;color:rgba(255,255,255,0.55);line-height:1.6;letter-spacing:0.3px;position:relative;z-index:1}
+.why-card:hover p{color:rgba(255,255,255,0.7)}
+
+/* PARTNERS */
+.partners{background:var(--white);border-top:1px solid var(--border);padding:32px 24px;text-align:center}
+.partners-inner{max-width:1170px;margin:0 auto;display:flex;justify-content:center;align-items:center;gap:40px;flex-wrap:wrap}
+.partner-item{font-size:13px;color:var(--text-light);font-weight:500;display:flex;align-items:center;gap:8px;letter-spacing:0.5px}
+.partner-item .badge{display:inline-flex;align-items:center;gap:4px;background:rgba(174,201,11,0.1);color:var(--accent);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600}
+
+/* EBOOK CTA */
+.ebook{background:linear-gradient(135deg,var(--secondary),#1a4a6e);padding:60px 24px;text-align:center;color:var(--white)}
+.ebook-inner{max-width:700px;margin:0 auto}
+.ebook h3{font-size:28px;font-weight:700;margin-bottom:12px;letter-spacing:0.3px}
+.ebook p{font-size:15px;opacity:0.8;margin-bottom:28px;line-height:1.7;letter-spacing:0.5px}
+.ebook .btn{background:var(--accent2);color:var(--white)}
+.ebook .btn:hover{background:#d04e25;box-shadow:0 8px 24px rgba(234,91,46,0.3)}
+
+/* CONTACT */
+.contact{background:var(--bg-light)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.contact-info{padding:32px}
+.contact-info h3{font-size:22px;font-weight:700;color:var(--secondary);margin-bottom:12px;letter-spacing:0.3px}
+.contact-info p{font-size:15px;color:var(--text);margin-bottom:28px;line-height:1.7;letter-spacing:0.5px}
+.contact-detail{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--border)}
+.contact-detail:last-child{border-bottom:none}
+.contact-detail .cd-icon{width:44px;height:44px;background:rgba(25,177,223,0.08);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--primary)}
+.contact-detail .cd-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.contact-detail .cd-label{font-size:12px;color:var(--text-light);font-weight:500;letter-spacing:0.5px;text-transform:uppercase}
+.contact-detail .cd-value{font-size:15px;color:var(--secondary);font-weight:600}
+.contact-form-box{background:var(--white);border-radius:var(--radius-lg);padding:36px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.contact-form-box h3{font-size:20px;font-weight:700;color:var(--secondary);margin-bottom:20px;letter-spacing:0.3px}
+.form-group{margin-bottom:16px}
+.form-group input,.form-group textarea{width:100%;padding:14px 16px;border:2px solid var(--border);border-radius:var(--radius);font-size:14px;font-family:var(--font-primary);outline:none;transition:all .3s;color:var(--text-dark)}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--primary)}
+.form-group textarea{height:110px;resize:none}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.submit-btn{width:100%;padding:14px;background:var(--primary);color:var(--white);border:none;border-radius:50px;font-size:16px;font-weight:600;cursor:pointer;transition:all .3s;font-family:var(--font-primary);letter-spacing:0.5px}
+.submit-btn:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(25,177,223,0.3)}
+
+/* FOOTER */
+footer{background:var(--secondary);color:rgba(255,255,255,0.7);padding:48px 24px 24px}
+.footer-inner{max-width:1170px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.footer-brand .logo-main{color:var(--white);margin-bottom:8px;display:block}
+.footer-brand .logo-main span{color:var(--primary)}
+.footer-brand p{font-size:14px;line-height:1.7;max-width:300px}
+.footer-col h4{color:var(--white);font-size:15px;font-weight:600;margin-bottom:16px;letter-spacing:0.5px}
+.footer-col ul{list-style:none;padding:0}
+.footer-col ul li{margin-bottom:10px}
+.footer-col ul li a{font-size:14px;color:rgba(255,255,255,0.6);transition:all .3s}
+.footer-col ul li a:hover{color:var(--primary)}
+.footer-bottom{text-align:center;padding-top:24px;margin-top:32px;border-top:1px solid rgba(255,255,255,0.1);font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:0.3px}
+
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hero-inner{flex-direction:column;text-align:center}.hero p{margin:0 auto 36px}.hero-btns{justify-content:center}
+  .hero-cards{width:100%;max-width:420px;grid-template-columns:1fr 1fr}
+  .services-grid,.why-grid,.steps-grid{grid-template-columns:1fr}
+  .contact-grid,.footer-inner{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+}
+@media(max-width:500px){
+  .hero-cards{grid-template-columns:1fr 1fr;gap:10px}
+  .hero-card{padding:20px 14px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-main">TECHNICS<span>CORP</span></span>
+      <span class="logo-sub">Managed IT Services</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">Why Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="nav-cta">Free Consultation</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.pexels.com/photos/1181316/pexels-photo-1181316.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Data center technology" loading="lazy">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">✦ TRUSTED IT PARTNER</div>
+      <h1>Managed IT Services<br>that <span>align cutting-edge<br>technology</span> and strategy</h1>
+      <p>Technics Corp provides scalable IT solutions and support to advance your business through digital transformation. Based in Sydney CBD, serving businesses and individuals across Australia.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">Book a Free Consultation</a>
+        <a href="#services" class="btn btn-outline">Our Services</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-cards">
+        <div class="hero-card">
+          <div class="icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 2v20"/><path d="M9 7h6"/><path d="M9 11h6"/><path d="M9 15h4"/></svg>
+          </div>
+          <h4>Cloud</h4>
+          <p>Migration &amp; Management</p>
+        </div>
+        <div class="hero-card">
+          <div class="icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h4>Cyber Security</h4>
+          <p>Protection &amp; Compliance</p>
+        </div>
+        <div class="hero-card">
+          <div class="icon-wrap">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+          </div>
+          <h4>Managed IT</h4>
+          <p>24/7 Support</p>
+        </div>
+        <div class="hero-card">
+          <div class="icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 9h16"/><path d="M9 4v16"/></svg>
+          </div>
+          <h4>Network</h4>
+          <p>Infrastructure</p>
+        </div>
+        <div class="hero-card">
+          <div class="icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h4>Backup &amp; DR</h4>
+          <p>Data Protection</p>
+        </div>
+        <div class="hero-card">
+          <div class="icon-wrap">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+          <h4>IT Strategy</h4>
+          <p>Consulting</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS (3 STEPS) -->
+<section class="section steps">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="label">How We Work</span>
+      <h2>Business IT Transformation in 3 Simple Steps</h2>
+      <p>From consultation to execution — we make technology work for your business.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h4>Consultation</h4>
+        <p>Schedule a free consultation with our team and discover how we can improve the efficiency and productivity of your operations.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h4>Strategy</h4>
+        <p>We'll work together to develop a technology strategy based on your current needs and future business goals.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h4>Execution</h4>
+        <p>Our expert team will seamlessly transition your business to a powerful, modern IT infrastructure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services" id="services">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="label">Our Services</span>
+      <h2>Comprehensive IT Solutions<br>for Australian Businesses</h2>
+      <p>We partner with global technology leaders to deliver enterprise-grade solutions at SME-friendly prices.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="s-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 2v20"/><path d="M9 7h6"/><path d="M9 11h6"/><path d="M9 15h4"/></svg>
+        </div>
+        <h3>Cloud Services</h3>
+        <p>Migration, architecture, and management across AWS, Azure, and Google Cloud. We design cloud environments that scale with your business.</p>
+      </div>
+      <div class="service-card">
+        <div class="s-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Cyber Security</h3>
+        <p>End-to-end security assessments, threat monitoring, incident response, and compliance to keep your data safe and your business protected.</p>
+      </div>
+      <div class="service-card">
+        <div class="s-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        </div>
+        <h3>Managed IT Support</h3>
+        <p>24/7 proactive monitoring, helpdesk support, patch management, and IT strategy — so you focus on business, not technology.</p>
+      </div>
+      <div class="service-card">
+        <div class="s-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 9h16"/><path d="M9 4v16"/></svg>
+        </div>
+        <h3>Network &amp; Infrastructure</h3>
+        <p>Design, deployment, and management of robust network infrastructure including SD-WAN, VPN, and wireless solutions.</p>
+      </div>
+      <div class="service-card">
+        <div class="s-icon">
+          <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>Data Backup &amp; DR</h3>
+        <p>Automated backups, disaster recovery planning, and business continuity — your critical data is always safe and recoverable.</p>
+      </div>
+      <div class="service-card">
+        <div class="s-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+        <h3>IT Consulting</h3>
+        <p>Strategic technology planning, digital transformation, vendor management, and IT roadmap aligned with your business goals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section why" id="about">
+  <div class="why-bg">
+    <img src="https://images.pexels.com/photos/13219418/pexels-photo-13219418.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Modern office building" loading="lazy">
+  </div>
+  <div class="why-overlay"></div>
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="label" style="color:var(--accent)">Why Technics Corp</span>
+      <h2>We Take the Initiative</h2>
+      <p>We're proactive IT partners committed to exceptional service and cutting-edge solutions.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h4>Australian Owned</h4>
+        <p>100% Australian-owned and operated. Local team, local support, local understanding of Australian business requirements.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h4>Proactive Support</h4>
+        <p>We monitor your systems 24/7 and fix issues before they impact your business. No more reactive firefighting.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h4>Partnership Approach</h4>
+        <p>We partner with Microsoft, AWS, and Cisco to deliver enterprise-grade solutions at accessible prices.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h4>Fixed-Fee Pricing</h4>
+        <p>Transparent, fixed-fee pricing with no surprises. Know exactly what you're paying each month.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h4>15+ Years Experience</h4>
+        <p>Established expertise in IT infrastructure, cloud, and cybersecurity across multiple industries and government sectors.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h4>Local &amp; Remote</h4>
+        <p>On-site support across Sydney and remote support nationally. We're there when you need us, wherever you are.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<div class="partners">
+  <div class="partners-inner">
+    <span class="partner-item">
+      <svg width="14" height="14" fill="none" stroke="#999" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Level 20, 135 King Street, Sydney NSW 2000
+    </span>
+    <span class="partner-item">
+      <svg width="14" height="14" fill="none" stroke="#999" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      02 5760 8491
+    </span>
+    <span class="partner-item">
+      <svg width="14" height="14" fill="none" stroke="#999" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Mon–Fri 8:30–5:30
+    </span>
+  </div>
+</div>
+
+<!-- EBOOK CTA -->
+<section class="ebook">
+  <div class="ebook-inner">
+    <h3>Don't let a data breach cripple your business</h3>
+    <p>Download our free guide: "The Most Destructive Cyber Security Threats and How to Prevent Them"</p>
+    <a href="#contact" class="btn">Download Free Guide →</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="label">Get In Touch</span>
+      <h2>Ready to Upgrade Your IT?</h2>
+      <p>Tell us about your business — we'll recommend the right solutions. Free consultation, no obligation.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Contact Us</h3>
+        <p>Reach out and our team will get back to you within 24 hours.</p>
+        <div class="contact-detail">
+          <div class="cd-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div><div class="cd-label">Email</div><div class="cd-value">hello@technicscorp.com.au</div></div>
+        </div>
+        <div class="contact-detail">
+          <div class="cd-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div><div class="cd-label">Phone</div><div class="cd-value">02 5760 8491</div></div>
+        </div>
+        <div class="contact-detail">
+          <div class="cd-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div><div class="cd-label">Office</div><div class="cd-value">Level 20, 135 King Street, Sydney NSW 2000</div></div>
+        </div>
+        <div class="contact-detail">
+          <div class="cd-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div><div class="cd-label">Hours</div><div class="cd-value">Mon–Fri 8:30am – 5:30pm AEST</div></div>
+        </div>
+      </div>
+      <div class="contact-form-box">
+        <h3>Free IT Consultation</h3>
+        <form action="https://formspree.io/f/your-form-id" method="POST">
+          <div class="form-row">
+            <div class="form-group"><input type="text" name="name" placeholder="Your Name" required></div>
+            <div class="form-group"><input type="email" name="email" placeholder="Email Address" required></div>
+          </div>
+          <div class="form-group"><input type="text" name="company" placeholder="Company Name"></div>
+          <div class="form-group"><input type="text" name="phone" placeholder="Phone Number"></div>
+          <div class="form-group"><textarea name="message" placeholder="Tell us about your IT needs..." required></textarea></div>
+          <button type="submit" class="submit-btn">Send Enquiry →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo-main">TECHNICS<span>CORP</span></span>
+      <p>Managed IT services, cloud solutions, and cybersecurity for Australian businesses. Sydney-based, nationally focused.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Cloud Services</a></li>
+        <li><a href="#services">Cyber Security</a></li>
+        <li><a href="#services">Managed IT Support</a></li>
+        <li><a href="#services">Network &amp; Infrastructure</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">Why Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#">hello@technicscorp.com.au</a></li>
+        <li><a href="#">02 5760 8491</a></li>
+        <li><a href="#">Level 20, 135 King Street, Sydney NSW 2000</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 TECHNICS CORP PTY LTD. All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>
